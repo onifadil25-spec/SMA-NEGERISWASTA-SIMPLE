@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sekolah Unggul - Mencetak Generasi Emas Indonesia</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-blue': '#1a365d',
+                        'soft-gold': '#f6e05e',
+                        'light-blue': '#4299e1',
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+        
+        .dark-mode .bg-white {
+            background-color: #2d3748;
+        }
+        
+        .dark-mode .text-gray-800 {
+            color: #e2e8f0;
+        }
+        
+        .dark-mode .text-gray-600 {
+            color: #cbd5e0;
+        }
+        
+        .dark-mode .border-gray-200 {
+            border-color: #4a5568;
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(26, 54, 93, 0.9) 0%, rgba(26, 54, 93, 0.7) 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .sticky-nav {
+            transition: all 0.3s ease;
+        }
+        
+        .scrolled {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+        }
+        
+        .lightbox-content {
+            position: relative;
+            margin: auto;
+            padding: 0;
+            width: 90%;
+            max-width: 1200px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .close-lightbox {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .notification {
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            padding: 15px 25px;
+            background-color: #4299e1;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Notification Popup -->
+    <div id="notification" class="notification">
+        <div class="flex items-center">
+            <i class="fas fa-bell mr-3"></i>
+            <span id="notification-text">Pengumuman penting akan segera dimulai!</span>
+            <button onclick="closeNotification()" class="ml-4 text-white hover:text-gray-200">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header id="navbar" class="sticky-nav bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <img src="https://picsum.photos/seed/schoollogo/50/50.jpg" alt="Logo Sekolah" class="h-10 w-10 rounded-full mr-3">
+                        <span class="text-xl font-bold text-dark-blue">Sekolah Unggul</span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#beranda" class="text-gray-700 hover:text-dark-blue px-3 py-2 rounded-md text-sm font-medium transition">Beranda</a>
+                        <a href="#profil" class="text-gray-700 hover:text-dark-blue px-3 py-2 rounded-md text-sm font-medium transition">Profil</a>
+                        <a href="#akademik" class="text-gray-700 hover:text-dark-blue px-3 py-2 rounded-md text-sm font-medium transition">Akademik</a>
+                        <a href="#kesiswaan" class="text-gray-700 hover:text-dark-blue px-3 py-2 rounded-md text-sm font-medium transition">Kesiswaan</a>
+                        <a href="#berita" class="text-gray-700 hover:text-dark-blue px-3 py-2 rounded-md text-sm font-medium transition">Berita</a>
+                        <a href="#galeri" class="text-gray-700 hover:text-dark-blue px-3 py-2 rounded-md text-sm font-medium transition">Galeri</a>
+                        <a href="#kontak" class="text-gray-700 hover:text-dark-blue px-3 py-2 rounded-md text-sm font-medium transition">Kontak</a>
+                        <button onclick="toggleSearch()" class="text-gray-700 hover:text-dark-blue px-3 py-2 rounded-md text-sm font-medium transition">
+                            <i class="fas fa-search"></i>
+                        </button>
+                        <button onclick="toggleDarkMode()" class="text-gray-700 hover:text-dark-blue px-3 py-2 rounded-md text-sm font-medium transition">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                        <button onclick="openPPDB()" class="bg-soft-gold text-dark-blue px-4 py-2 rounded-md text-sm font-medium hover:bg-yellow-400 transition">
+                            PPDB Online
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-dark-blue focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4">
+                <div class="flex flex-col space-y-2">
+                    <a href="#beranda" class="text-gray-700 hover:text-dark-blue px-3 py-2 rounded-md text-sm font-medium transition">Beranda</a>
+                    <a href="#profil" class="text-gray-700 hover:text-dark-blue px-3 py-2 rounded-md text-sm font-medium transition">Profil</a>
+                    <a href="#akademik" class="text-gray-700 hover:text-dark-blue px-3 py-2 rounded-md text-sm font-medium transition">Akademik</a>
+                    <a href="#kesiswaan" class="text-gray-700 hover:text-dark-blue px-3 py-2 rounded-md text-sm font-medium transition">Kesiswaan</a>
+                    <a href="#berita" class="text-gray-700 hover:text-dark-blue px-3 py-2 rounded-md text-sm font-medium transition">Berita</a>
+                    <a href="#galeri" class="text-gray-700 hover:text-dark-blue px-3 py-2 rounded-md text-sm font-medium transition">Galeri</a>
+                    <a href="#kontak" class="text-gray-700 hover:text-dark-blue px-3 py-2 rounded-md text-sm font-medium transition">Kontak</a>
+                    <button onclick="openPPDB()" class="bg-soft-gold text-dark-blue px-4 py-2 rounded-md text-sm font-medium hover:bg-yellow-400 transition">
+                        PPDB Online
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Search Bar -->
+            <div id="search-bar" class="hidden mt-4">
+                <div class="relative">
+                    <input type="text" placeholder="Cari informasi..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                    <button class="absolute right-2 top-2 text-gray-500 hover:text-dark-blue">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://https://alazharasysyarifsumut.sch.id/wp-content/uploads/2022/09/Gedung-Kelas-Ikhwan-scaled.jpg" alt="Sekolah" class="w-full h-full object-cover">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+        
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto" data-aos="fade-up">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Sekolah Unggul, Mencetak Generasi Emas Indonesia</h1>
+            <p class="text-xl md:text-2xl mb-8">Tempat belajar yang menumbuhkan karakter, ilmu, dan prestasi.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToSection('profil')" class="bg-soft-gold text-dark-blue px-8 py-3 rounded-full font-semibold hover:bg-yellow-400 transition transform hover:scale-105">
+                    Lihat Profil Sekolah
+                </button>
+                <button onclick="openPPDB()" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-dark-blue transition transform hover:scale-105">
+                    Daftar Sekarang
+                </button>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Tentang Sekolah (About Section) -->
+    <section id="profil" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <img src="https://th.bing.com/th/id/OIP.J2lTeITEAotbU3WIl4komQHaE9?w=272&h=182&c=7&r=0&o=7&cb=12&dpr=1.3&pid=1.7&rm=3" alt="Bangunan Sekolah" class="rounded-lg shadow-lg">
+                </div>
+                <div data-aos="fade-left">
+                    <h2 class="text-3xl md:text-4xl font-bold text-dark-blue mb-6">Tentang Sekolah Kami</h2>
+                    <p class="text-gray-600 mb-6">
+                        Sekolah Unggul telah berdiri sejak tahun 1995 dengan komitmen untuk memberikan pendidikan berkualitas tinggi yang mengintegrasikan nilai-nilai karakter, keunggulan akademik, dan pengembangan bakat siswa.
+                    </p>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold text-dark-blue mb-3">Visi</h3>
+                        <p class="text-gray-600">Menjadi lembaga pendidikan unggul yang menghasilkan generasi berkarakter, berprestasi, dan berdaya saing global.</p>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold text-dark-blue mb-3">Misi</h3>
+                        <ul class="text-gray-600 space-y-2">
+                            <li><i class="fas fa-check-circle text-soft-gold mr-2"></i> Menyelenggarakan pembelajaran inovatif dan bermakna</li>
+                            <li><i class="fas fa-check-circle text-soft-gold mr-2"></i> Mengembangkan potensi siswa secara optimal</li>
+                            <li><i class="fas fa-check-circle text-soft-gold mr-2"></i> Membangun karakter siswa yang berintegritas</li>
+                            <li><i class="fas fa-check-circle text-soft-gold mr-2"></i> Menyiapkan siswa menghadapi tantangan masa depan</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="text-center p-4 bg-gray-50 rounded-lg">
+                            <div class="text-3xl font-bold text-dark-blue">1,200+</div>
+                            <div class="text-gray-600">Siswa</div>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 rounded-lg">
+                            <div class="text-3xl font-bold text-dark-blue">80+</div>
+                            <div class="text-gray-600">Guru</div>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 rounded-lg">
+                            <div class="text-3xl font-bold text-dark-blue">50+</div>
+                            <div class="text-gray-600">Prestasi</div>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 rounded-lg">
+                            <div class="text-3xl font-bold text-dark-blue">1995</div>
+                            <div class="text-gray-600">Tahun Berdiri</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Unggulan / Akademik -->
+    <section id="akademik" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark-blue mb-4">Program Unggulan</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Kami menyediakan berbagai program unggulan yang dirancang untuk mengembangkan potensi siswa sesuai minat dan bakat mereka.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-hover bg-white p-6 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-center mb-4">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-light-blue text-white rounded-full mb-4">
+                            <i class="fas fa-flask text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-dark-blue">IPA</h3>
+                    </div>
+                    <p class="text-gray-600 text-center">Program intensif dengan fokus pada sains, matematika, dan teknologi untuk persiapan jenjang pendidikan tinggi.</p>
+                </div>
+                
+                <div class="card-hover bg-white p-6 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-center mb-4">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-light-blue text-white rounded-full mb-4">
+                            <i class="fas fa-globe text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-dark-blue">IPS</h3>
+                    </div>
+                    <p class="text-gray-600 text-center">Program yang mengembangkan pemahaman tentang masyarakat, ekonomi, dan isu sosial kontemporer.</p>
+                </div>
+                
+                <div class="card-hover bg-white p-6 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-center mb-4">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-light-blue text-white rounded-full mb-4">
+                            <i class="fas fa-language text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-dark-blue">Bahasa</h3>
+                    </div>
+                    <p class="text-gray-600 text-center">Program dengan fokus pada penguasaan bahasa asing dan sastra untuk karir internasional.</p>
+                </div>
+                
+                <div class="card-hover bg-white p-6 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-center mb-4">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-light-blue text-white rounded-full mb-4">
+                            <i class="fas fa-laptop-code text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-dark-blue">Kejuruan</h3>
+                    </div>
+                    <p class="text-gray-600 text-center">Program keahlian khusus yang mempersiapkan siswa untuk langsung terjun ke dunia kerja.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prestasi & Kegiatan -->
+    <section id="kesiswaan" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark-blue mb-4">Prestasi & Kegiatan</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Berbagai prestasi membanggakan dan kegiatan menarik yang telah diraih dan diikuti oleh siswa kami.</p>
+            </div>
+            
+            <div class="mb-12">
+                <div class="relative overflow-hidden">
+                    <div id="achievement-slider" class="flex transition-transform duration-500">
+                        <div class="min-w-full md:min-w-0 md:w-1/3 p-2">
+                            <div class="bg-gray-50 rounded-lg overflow-hidden shadow-md">
+                                <img src="https://picsum.photos/seed/achievement1/400/300.jpg" alt="Prestasi 1" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <h3 class="font-semibold text-dark-blue mb-2">Juara 1 Olimpiade Sains Nasional</h3>
+                                    <p class="text-gray-600 text-sm">Tim olimpiade matematika kami berhasil meraih juara 1 tingkat nasional tahun 2023.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="min-w-full md:min-w-0 md:w-1/3 p-2">
+                            <div class="bg-gray-50 rounded-lg overflow-hidden shadow-md">
+                                <img src="https://picsum.photos/seed/achievement2/400/300.jpg" alt="Prestasi 2" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <h3 class="font-semibold text-dark-blue mb-2">Debat Championship 2023</h3>
+                                    <p class="text-gray-600 text-sm">Tim debat bahasa Inggris berhasil menjadi juara dalam kompetisi tingkat provinsi.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="min-w-full md:min-w-0 md:w-1/3 p-2">
+                            <div class="bg-gray-50 rounded-lg overflow-hidden shadow-md">
+                                <img src="https://picsum.photos/seed/achievement3/400/300.jpg" alt="Prestasi 3" class="w-full h-48 object-cover">
+                                <div class="p-4">
+                                    <h3 class="font-semibold text-dark-blue mb-2">Festival Seni Sekolah</h3>
+                                    <p class="text-gray-600 text-sm">Paduan suara kami meraih penghargaan penampilan terbaik dalam festival seni se-kota.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="prevSlide()" class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-70 hover:bg-opacity-100 rounded-full p-2 shadow-md">
+                        <i class="fas fa-chevron-left text-dark-blue"></i>
+                    </button>
+                    <button onclick="nextSlide()" class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-70 hover:bg-opacity-100 rounded-full p-2 shadow-md">
+                        <i class="fas fa-chevron-right text-dark-blue"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button class="bg-dark-blue text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-800 transition">
+                    Lihat Semua Prestasi
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Berita & Pengumuman Terbaru -->
+    <section id="berita" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark-blue mb-4">Berita & Pengumuman Terbaru</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Informasi terkini seputar kegiatan sekolah, pengumuman penting, dan artikel pendidikan.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <article class="bg-white rounded-lg overflow-hidden shadow-md card-hover" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://picsum.photos/seed/news1/400/250.jpg" alt="Berita 1" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <div class="text-xs text-gray-500 mb-2">15 Juni 2023</div>
+                        <h3 class="font-semibold text-dark-blue mb-2">Pembukaan PPDB Tahun Ajaran 2023/2024</h3>
+                        <p class="text-gray-600 text-sm mb-3">Pendaftaran siswa baru untuk tahun ajaran 2023/2024 telah dibuka. Segera daftarkan putra-putri Anda!</p>
+                        <a href="#" class="text-light-blue font-medium text-sm hover:underline">Baca Selengkapnya</a>
+                    </div>
+                </article>
+                
+                <article class="bg-white rounded-lg overflow-hidden shadow-md card-hover" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://picsum.photos/seed/news2/400/250.jpg" alt="Berita 2" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <div class="text-xs text-gray-500 mb-2">10 Juni 2023</div>
+                        <h3 class="font-semibold text-dark-blue mb-2">Perayaan Hari Pendidikan Nasional</h3>
+                        <p class="text-gray-600 text-sm mb-3">Rangkaian kegiatan memperingati Hardiknas dengan tema "Bergerak Bersama, Lanjutkan Merdeka Belajar".</p>
+                        <a href="#" class="text-light-blue font-medium text-sm hover:underline">Baca Selengkapnya</a>
+                    </div>
+                </article>
+                
+                <article class="bg-white rounded-lg overflow-hidden shadow-md card-hover" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://picsum.photos/seed/news3/400/250.jpg" alt="Berita 3" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <div class="text-xs text-gray-500 mb-2">5 Juni 2023</div>
+                        <h3 class="font-semibold text-dark-blue mb-2">Kunjungan Industri ke PT Teknologi Maju</h3>
+                        <p class="text-gray-600 text-sm mb-3">Siswa kelas XII program kejuruan mengikuti kunjungan industri untuk mempelajari teknologi terkini.</p>
+                        <a href="#" class="text-light-blue font-medium text-sm hover:underline">Baca Selengkapnya</a>
+                    </div>
+                </article>
+                
+                <article class="bg-white rounded-lg overflow-hidden shadow-md card-hover" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://picsum.photos/seed/news4/400/250.jpg" alt="Berita 4" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <div class="text-xs text-gray-500 mb-2">1 Juni 2023</div>
+                        <h3 class="font-semibold text-dark-blue mb-2">Workshop Guru: Pembelajaran Digital</h3>
+                        <p class="text-gray-600 text-sm mb-3">Peningkatan kompetensi guru melalui workshop tentang integrasi teknologi dalam pembelajaran.</p>
+                        <a href="#" class="text-light-blue font-medium text-sm hover:underline">Baca Selengkapnya</a>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="text-center mt-10">
+                <button class="bg-dark-blue text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-800 transition">
+                    Berita Lengkap
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni / Kata Alumni -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark-blue mb-4">Kata Alumni</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Apa kata mereka tentang pengalaman belajar di Sekolah Unggul.</p>
+            </div>
+            
+            <div class="relative max-w-4xl mx-auto">
+                <div id="testimonial-slider" class="overflow-hidden">
+                    <div class="flex transition-transform duration-500">
+                        <div class="min-w-full px-4">
+                            <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                                <div class="flex items-center mb-6">
+                                    <img src="https://picsum.photos/seed/alumni1/100/100.jpg" alt="Alumni 1" class="w-16 h-16 rounded-full mr-4">
+                                    <div>
+                                        <h4 class="font-semibold text-dark-blue">Andi Pratama</h4>
+                                        <p class="text-gray-600 text-sm">Alumni 2018 - Dokter</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 italic">"Sekolah Unggul telah memberikan fondasi yang kuat bagi karir saya. Lingkungan belajar yang mendukung dan guru-guru yang berkualitas telah membentuk saya menjadi profesional yang sukses hari ini."</p>
+                                <div class="flex mt-4">
+                                    <i class="fas fa-star text-soft-gold"></i>
+                                    <i class="fas fa-star text-soft-gold"></i>
+                                    <i class="fas fa-star text-soft-gold"></i>
+                                    <i class="fas fa-star text-soft-gold"></i>
+                                    <i class="fas fa-star text-soft-gold"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="min-w-full px-4">
+                            <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                                <div class="flex items-center mb-6">
+                                    <img src="https://picsum.photos/seed/alumni2/100/100.jpg" alt="Alumni 2" class="w-16 h-16 rounded-full mr-4">
+                                    <div>
+                                        <h4 class="font-semibold text-dark-blue">Siti Nurhaliza</h4>
+                                        <p class="text-gray-600 text-sm">Alumni 2015 - Entrepreneur</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 italic">"Nilai-nilai karakter yang saya dapatkan di Sekolah Unggul sangat berharga dalam menjalankan bisnis saya. Saya belajar tentang integritas, kerja keras, dan kepemimpinan yang sejati."</p>
+                                <div class="flex mt-4">
+                                    <i class="fas fa-star text-soft-gold"></i>
+                                    <i class="fas fa-star text-soft-gold"></i>
+                                    <i class="fas fa-star text-soft-gold"></i>
+                                    <i class="fas fa-star text-soft-gold"></i>
+                                    <i class="fas fa-star text-soft-gold"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="min-w-full px-4">
+                            <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                                <div class="flex items-center mb-6">
+                                    <img src="https://picsum.photos/seed/alumni3/100/100.jpg" alt="Alumni 3" class="w-16 h-16 rounded-full mr-4">
+                                    <div>
+                                        <h4 class="font-semibold text-dark-blue">Budi Santoso</h4>
+                                        <p class="text-gray-600 text-sm">Alumni 2020 - Mahasiswa ITB</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-600 italic">"Program IPA di Sekolah Unggul sangat membantu saya dalam kuliah di ITB. Kurikulum yang relevan dan fasilitas laboratorium yang lengkap memberikan saya keunggulan kompetitif."</p>
+                                <div class="flex mt-4">
+                                    <i class="fas fa-star text-soft-gold"></i>
+                                    <i class="fas fa-star text-soft-gold"></i>
+                                    <i class="fas fa-star text-soft-gold"></i>
+                                    <i class="fas fa-star text-soft-gold"></i>
+                                    <i class="fas fa-star text-soft-gold"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center mt-6 space-x-2">
+                    <button onclick="showTestimonial(0)" class="w-3 h-3 rounded-full bg-dark-blue"></button>
+                    <button onclick="showTestimonial(1)" class="w-3 h-3 rounded-full bg-gray-300"></button>
+                    <button onclick="showTestimonial(2)" class="w-3 h-3 rounded-full bg-gray-300"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri Foto & Video -->
+    <section id="galeri" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark-blue mb-4">Galeri</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Dokumentasi kegiatan dan momen berharga di Sekolah Unggul.</p>
+            </div>
+            
+            <div class="mb-8 flex justify-center">
+                <div class="inline-flex rounded-md shadow-sm" role="group">
+                    <button onclick="filterGallery('all')" class="px-4 py-2 text-sm font-medium text-white bg-dark-blue rounded-l-lg hover:bg-blue-800 transition">Semua</button>
+                    <button onclick="filterGallery('foto')" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border-t border-b border-gray-200 hover:bg-gray-100 transition">Foto</button>
+                    <button onclick="filterGallery('video')" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border-t border-b border-gray-200 hover:bg-gray-100 transition">Video</button>
+                    <button onclick="filterGallery('kegiatan')" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border-t border-b border-r border-gray-200 rounded-r-lg hover:bg-gray-100 transition">Kegiatan</button>
+                </div>
+            </div>
+            
+            <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="gallery-item foto" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden rounded-lg shadow-md cursor-pointer" onclick="openLightbox('https://picsum.photos/seed/gallery1/800/600.jpg')">
+                        <img src="https://picsum.photos/seed/gallery1/400/300.jpg" alt="Galeri 1" class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                            <i class="fas fa-search-plus text-white text-2xl opacity-0 hover:opacity-100 transition-opacity duration-300"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item video" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden rounded-lg shadow-md cursor-pointer" onclick="openLightbox('https://picsum.photos/seed/gallery2/800/600.jpg')">
+                        <img src="https://picsum.photos/seed/gallery2/400/300.jpg" alt="Galeri 2" class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-white text-4xl opacity-0 hover:opacity-100 transition-opacity duration-300"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item kegiatan" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative overflow-hidden rounded-lg shadow-md cursor-pointer" onclick="openLightbox('https://picsum.photos/seed/gallery3/800/600.jpg')">
+                        <img src="https://picsum.photos/seed/gallery3/400/300.jpg" alt="Galeri 3" class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                            <i class="fas fa-search-plus text-white text-2xl opacity-0 hover:opacity-100 transition-opacity duration-300"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item foto" data-aos="fade-up" data-aos-delay="400">
+                    <div class="relative overflow-hidden rounded-lg shadow-md cursor-pointer" onclick="openLightbox('https://picsum.photos/seed/gallery4/800/600.jpg')">
+                        <img src="https://picsum.photos/seed/gallery4/400/300.jpg" alt="Galeri 4" class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                            <i class="fas fa-search-plus text-white text-2xl opacity-0 hover:opacity-100 transition-opacity duration-300"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item kegiatan" data-aos="fade-up" data-aos-delay="500">
+                    <div class="relative overflow-hidden rounded-lg shadow-md cursor-pointer" onclick="openLightbox('https://picsum.photos/seed/gallery5/800/600.jpg')">
+                        <img src="https://picsum.photos/seed/gallery5/400/300.jpg" alt="Galeri 5" class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                            <i class="fas fa-search-plus text-white text-2xl opacity-0 hover:opacity-100 transition-opacity duration-300"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item video" data-aos="fade-up" data-aos-delay="600">
+                    <div class="relative overflow-hidden rounded-lg shadow-md cursor-pointer" onclick="openLightbox('https://picsum.photos/seed/gallery6/800/600.jpg')">
+                        <img src="https://picsum.photos/seed/gallery6/400/300.jpg" alt="Galeri 6" class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-white text-4xl opacity-0 hover:opacity-100 transition-opacity duration-300"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item foto" data-aos="fade-up" data-aos-delay="700">
+                    <div class="relative overflow-hidden rounded-lg shadow-md cursor-pointer" onclick="openLightbox('https://picsum.photos/seed/gallery7/800/600.jpg')">
+                        <img src="https://picsum.photos/seed/gallery7/400/300.jpg" alt="Galeri 7" class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                            <i class="fas fa-search-plus text-white text-2xl opacity-0 hover:opacity-100 transition-opacity duration-300"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="gallery-item kegiatan" data-aos="fade-up" data-aos-delay="800">
+                    <div class="relative overflow-hidden rounded-lg shadow-md cursor-pointer" onclick="openLightbox('https://picsum.photos/seed/gallery8/800/600.jpg')">
+                        <img src="https://picsum.photos/seed/gallery8/400/300.jpg" alt="Galeri 8" class="w-full h-48 object-cover transition-transform duration-300 hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300 flex items-center justify-center">
+                            <i class="fas fa-search-plus text-white text-2xl opacity-0 hover:opacity-100 transition-opacity duration-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Peta & Kontak -->
+    <section id="kontak" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-dark-blue mb-4">Hubungi Kami</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Kunjungi kampus kami atau hubungi kami untuk informasi lebih lanjut.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div data-aos="fade-right">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-md mb-6">
+                        <h3 class="text-xl font-semibold text-dark-blue mb-4">Informasi Kontak</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-soft-gold mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-medium text-dark-blue">Alamat</h4>
+                                    <p class="text-gray-600">Jl. Pendidikan No. 123, Kecamatan Sukmajaya, Kota Depok, Jawa Barat 16412</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-phone text-soft-gold mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-medium text-dark-blue">Telepon</h4>
+                                    <p class="text-gray-600">(021) 12345678</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-envelope text-soft-gold mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-medium text-dark-blue">Email</h4>
+                                    <p class="text-gray-600">info@sekolahunggul.sch.id</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-clock text-soft-gold mt-1 mr-4"></i>
+                                <div>
+                                    <h4 class="font-medium text-dark-blue">Jam Operasional</h4>
+                                    <p class="text-gray-600">Senin - Jumat: 07:00 - 16:00</p>
+                                    <p class="text-gray-600">Sabtu: 07:00 - 12:00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-dark-blue text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-800 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="bg-dark-blue text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-800 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="bg-dark-blue text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-800 transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="bg-dark-blue text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-800 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold text-dark-blue mb-4">Kirim Pesan</h3>
+                        <form id="contact-form" onsubmit="submitContactForm(event)">
+                            <div class="mb-4">
+                                <label for="name" class="block text-gray-700 font-medium mb-2">Nama Lengkap</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="subject" class="block text-gray-700 font-medium mb-2">Subjek</label>
+                                <input type="text" id="subject" name="subject" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="message" class="block text-gray-700 font-medium mb-2">Pesan</label>
+                                <textarea id="message" name="message" rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-dark-blue text-white py-3 rounded-lg font-semibold hover:bg-blue-800 transition">
+                                Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12" data-aos="fade-up">
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-dark-blue mb-4">Lokasi Kami</h3>
+                    <div class="rounded-lg overflow-hidden h-96">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.242714648819!2d106.81956131477073!3d-6.351938395393915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69ed5d5b5b5b5b%3A0x5b5b5b5b5b5b5b5b!2sSekolah%20Unggul!5e0!3m2!1sen!2sid!4v1621234567890!5m2!1sen!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-blue text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/seed/schoollogo/50/50.jpg" alt="Logo Sekolah" class="h-10 w-10 rounded-full mr-3">
+                        <span class="text-xl font-bold">Sekolah Unggul</span>
+                    </div>
+                    <p class="text-gray-300 mb-4">Mencetak Generasi Emas Indonesia</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="text-gray-300 hover:text-white transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Tautan Cepat</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#beranda" class="text-gray-300 hover:text-white transition">Beranda</a></li>
+                        <li><a href="#profil" class="text-gray-300 hover:text-white transition">Profil</a></li>
+                        <li><a href="#akademik" class="text-gray-300 hover:text-white transition">Akademik</a></li>
+                        <li><a href="#kesiswaan" class="text-gray-300 hover:text-white transition">Kesiswaan</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Informasi</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#berita" class="text-gray-300 hover:text-white transition">Berita</a></li>
+                        <li><a href="#galeri" class="text-gray-300 hover:text-white transition">Galeri</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Karir</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Alumni</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Kontak</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mr-2 mt-1"></i>
+                            <span>Jl. Pendidikan No. 123, Depok</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-2"></i>
+                            <span>(021) 12345678</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
+                            <span>info@sekolahunggul.sch.id</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2023 Sekolah Unggul. Hak Cipta Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PPDB Modal -->
+    <div id="ppdb-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-dark-blue">Pendaftaran Siswa Baru Online</h2>
+                    <button onclick="closePPDB()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="mb-6">
+                    <div class="bg-blue-50 border-l-4 border-light-blue p-4">
+                        <p class="text-sm text-blue-700">Silakan lengkapi formulir pendaftaran di bawah ini. Pastikan semua data yang Anda masukkan sudah benar.</p>
+                    </div>
+                </div>
+                
+                <form id="ppdb-form" onsubmit="submitPPDBForm(event)">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-dark-blue mb-4">Data Pribadi</h3>
+                            
+                            <div class="mb-4">
+                                <label for="full-name" class="block text-gray-700 font-medium mb-2">Nama Lengkap *</label>
+                                <input type="text" id="full-name" name="full-name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="birth-place" class="block text-gray-700 font-medium mb-2">Tempat Lahir *</label>
+                                <input type="text" id="birth-place" name="birth-place" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="birth-date" class="block text-gray-700 font-medium mb-2">Tanggal Lahir *</label>
+                                <input type="date" id="birth-date" name="birth-date" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="gender" class="block text-gray-700 font-medium mb-2">Jenis Kelamin *</label>
+                                <select id="gender" name="gender" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                                    <option value="">Pilih Jenis Kelamin</option>
+                                    <option value="L">Laki-laki</option>
+                                    <option value="P">Perempuan</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="religion" class="block text-gray-700 font-medium mb-2">Agama *</label>
+                                <select id="religion" name="religion" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                                    <option value="">Pilih Agama</option>
+                                    <option value="Islam">Islam</option>
+                                    <option value="Kristen">Kristen</option>
+                                    <option value="Katolik">Katolik</option>
+                                    <option value="Hindu">Hindu</option>
+                                    <option value="Buddha">Buddha</option>
+                                    <option value="Konghucu">Konghucu</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-lg font-semibold text-dark-blue mb-4">Data Orang Tua</h3>
+                            
+                            <div class="mb-4">
+                                <label for="father-name" class="block text-gray-700 font-medium mb-2">Nama Ayah *</label>
+                                <input type="text" id="father-name" name="father-name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="mother-name" class="block text-gray-700 font-medium mb-2">Nama Ibu *</label>
+                                <input type="text" id="mother-name" name="mother-name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="parent-phone" class="block text-gray-700 font-medium mb-2">Nomor Telepon Orang Tua *</label>
+                                <input type="tel" id="parent-phone" name="parent-phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="parent-email" class="block text-gray-700 font-medium mb-2">Email Orang Tua *</label>
+                                <input type="email" id="parent-email" name="parent-email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="address" class="block text-gray-700 font-medium mb-2">Alamat Lengkap *</label>
+                                <textarea id="address" name="address" rows="3" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <h3 class="text-lg font-semibold text-dark-blue mb-4">Pendidikan Sebelumnya</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="mb-4">
+                                <label for="previous-school" class="block text-gray-700 font-medium mb-2">Asal Sekolah *</label>
+                                <input type="text" id="previous-school" name="previous-school" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="graduation-year" class="block text-gray-700 font-medium mb-2">Tahun Lulus *</label>
+                                <input type="number" id="graduation-year" name="graduation-year" min="2020" max="2023" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <h3 class="text-lg font-semibold text-dark-blue mb-4">Program Pilihan</h3>
+                        
+                        <div class="mb-4">
+                            <label for="program" class="block text-gray-700 font-medium mb-2">Program Unggulan *</label>
+                            <select id="program" name="program" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                                <option value="">Pilih Program</option>
+                                <option value="IPA">IPA</option>
+                                <option value="IPS">IPS</option>
+                                <option value="Bahasa">Bahasa</option>
+                                <option value="Kejuruan">Kejuruan</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <h3 class="text-lg font-semibold text-dark-blue mb-4">Upload Dokumen</h3>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="mb-4">
+                                <label for="photo" class="block text-gray-700 font-medium mb-2">Pas Foto (3x4) *</label>
+                                <input type="file" id="photo" name="photo" accept="image/*" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="certificate" class="block text-gray-700 font-medium mb-2">Ijazah/SKL *</label>
+                                <input type="file" id="certificate" name="certificate" accept="image/*,.pdf" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-light-blue">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <div class="flex items-start">
+                            <input type="checkbox" id="agreement" name="agreement" required class="mt-1 mr-2">
+                            <label for="agreement" class="text-gray-700 text-sm">
+                                Saya menyatakan bahwa semua data yang saya masukkan adalah benar dan saya bersedia mematuhi semua peraturan yang berlaku di Sekolah Unggul. *
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex justify-end space-x-4">
+                        <button type="button" onclick="closePPDB()" class="px-6 py-3 border border-gray-300 rounded-lg font-semibold text-gray-700 hover:bg-gray-100 transition">
+                            Batal
+                        </button>
+                        <button type="submit" class="px-6 py-3 bg-dark-blue text-white rounded-lg font-semibold hover:bg-blue-800 transition">
+                            Daftar Sekarang
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span class="close-lightbox" onclick="closeLightbox()">&times;</span>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="Gallery Image" class="w-full h-auto">
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-md w-full p-6">
+            <div class="text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                    <i class="fas fa-check text-green-500 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-dark-blue mb-2">Berhasil!</h3>
+                <p id="success-message" class="text-gray-600 mb-6">Pesan Anda telah berhasil dikirim.</p>
+                <button onclick="closeSuccessModal()" class="px-6 py-3 bg-dark-blue text-white rounded-lg font-semibold hover:bg-blue-800 transition">
+                    OK
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Search toggle
+        function toggleSearch() {
+            const searchBar = document.getElementById('search-bar');
+            searchBar.classList.toggle('hidden');
+        }
+
+        // Dark mode toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const moonIcon = document.querySelector('.fa-moon');
+            if (document.body.classList.contains('dark-mode')) {
+                moonIcon.classList.remove('fa-moon');
+                moonIcon.classList.add('fa-sun');
+            } else {
+                moonIcon.classList.remove('fa-sun');
+                moonIcon.classList.add('fa-moon');
+            }
+        }
+
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Achievement slider
+        let currentSlide = 0;
+        const achievementSlider = document.getElementById('achievement-slider');
+        const totalSlides = 3;
+
+        function showSlide(index) {
+            if (index < 0) {
+                currentSlide = totalSlides - 1;
+            } else if (index >= totalSlides) {
+                currentSlide = 0;
+            } else {
+                currentSlide = index;
+            }
+            
+            const offset = -currentSlide * 100;
+            achievementSlider.style.transform = `translateX(${offset}%)`;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Auto slide for achievement
+        setInterval(nextSlide, 5000);
+
+        // Testimonial slider
+        let currentTestimonial = 0;
+        const testimonialSlider = document.getElementById('testimonial-slider');
+        const totalTestimonials = 3;
+
+        function showTestimonial(index) {
+            if (index < 0) {
+                currentTestimonial = totalTestimonials - 1;
+            } else if (index >= totalTestimonials) {
+                currentTestimonial = 0;
+            } else {
+                currentTestimonial = index;
+            }
+            
+            const offset = -currentTestimonial * 100;
+            testimonialSlider.style.transform = `translateX(${offset}%)`;
+            
+            // Update dots
+            const dots = document.querySelectorAll('.flex.justify-center.mt-6.space-x-2 button');
+            dots.forEach((dot, i) => {
+                if (i === currentTestimonial) {
+                    dot.classList.remove('bg-gray-300');
+                    dot.classList.add('bg-dark-blue');
+                } else {
+                    dot.classList.remove('bg-dark-blue');
+                    dot.classList.add('bg-gray-300');
+                }
+            });
+        }
+
+        // Auto slide for testimonial
+        setInterval(() => {
+            showTestimonial(currentTestimonial + 1);
+        }, 5000);
+
+        // Gallery filter
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Lightbox
+        function openLightbox(imageSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = imageSrc;
+            lightbox.style.display = 'block';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.style.display = 'none';
+        }
+
+        // PPDB Modal
+        function openPPDB() {
+            const modal = document.getElementById('ppdb-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePPDB() {
+            const modal = document.getElementById('ppdb-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Submit PPDB Form
+        function submitPPDBForm(event) {
+            event.preventDefault();
+            
+            // Here you would normally send the form data to a server
+            // For this demo, we'll just show a success message
+            
+            closePPDB();
+            showSuccessModal('Pendaftaran Anda telah berhasil! Kami akan menghubungi Anda segera.');
+            
+            // Reset form
+            document.getElementById('ppdb-form').reset();
+        }
+
+        // Submit Contact Form
+        function submitContactForm(event) {
+            event.preventDefault();
+            
+            // Here you would normally send the form data to a server
+            // For this demo, we'll just show a success message
+            
+            showSuccessModal('Pesan Anda telah berhasil dikirim! Kami akan segera merespons.');
+            
+            // Reset form
+            document.getElementById('contact-form').reset();
+        }
+
+        // Success Modal
+        function showSuccessModal(message) {
+            const modal = document.getElementById('success-modal');
+            const messageElement = document.getElementById('success-message');
+            messageElement.textContent = message;
+            modal.classList.remove('hidden');
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            modal.classList.add('hidden');
+        }
+
+        // Notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            notificationText.textContent = message;
+            notification.style.display = 'block';
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                closeNotification();
+            }, 5000);
+        }
+
+        function closeNotification() {
+            const notification = document.getElementById('notification');
+            notification.style.display = 'none';
+        }
+
+        // Show notification on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                showNotification('Selamat datang di website Sekolah Unggul!');
+            }, 2000);
+        });
+
+        // Close lightbox when clicking outside the image
+        window.onclick = function(event) {
+            const lightbox = document.getElementById('lightbox');
+            if (event.target == lightbox) {
+                closeLightbox();
+            }
+        }
+    </script>
+</body>
+</html>
